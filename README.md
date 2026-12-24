@@ -50,6 +50,17 @@ The two older workflows carry notes in the graph explaining each group of nodes.
 workflow does not — its stages are named and self-contained, and the walkthrough below replaces
 them.
 
+### Watching a run
+
+Open ComfyUI as `/?follow=1` (ishikawa's `Watch in ComfyUI` button does) and the tab shows the run that is going, whoever queued
+it: its graph on the canvas in one workflow tab, `Running now`, fitted to the window, the working node lit up with its previews.
+The next run takes the same tab. As many tabs and devices as you like can watch at once.
+
+It only watches. It queues nothing and stops nothing, and it does not show the Image Filter's popup: pick where you started the
+run (in ishikawa, or in a ComfyUI tab opened without `?follow=1`). ComfyUI's own Run and Stop buttons still work there when you
+press them. Open another workflow and it stays in front; go back to `Running now` and the tab catches up. Close `Running now` to
+stop watching. Values inside a subgraph are those of the draft last sent to ComfyUI; those on the top level are the run's own.
+
 ### Downloading models on the fly
 
 Civicomfy is installed, for pulling checkpoints and LoRAs from CivitAI mid-session without

@@ -218,3 +218,20 @@ if [ -f "$_cg_filter_nodes" ] && grep -q 'st_birthtime' "$_cg_filter_nodes"; the
     fi
 fi
 unset _cg_filter_nodes
+
+# ---------------------------------------------------------------------------
+# 4. "Watch in ComfyUI" (src/ishikawa_follow): this pod's ComfyUI opened as
+#    /?follow=1 shows the run that is going, nodes lighting up.
+#
+# Copied into custom_nodes here, not baked: it has no dependencies, and this
+# repo is synced at every boot, so it reaches pods on the image that is out.
+# ishikawa shows its button only when GET /api/ishikawa/follow answers. Never fatal:
+# without it ComfyUI runs as before and the button stays away.
+# ---------------------------------------------------------------------------
+_follow_to="${CUSTOM_NODES_DIR:-/ComfyUI/custom_nodes}/ishikawa_follow"
+if rm -rf "$_follow_to" && cp -r "$TEMPLATE_DIR/src/ishikawa_follow" "$_follow_to"; then
+    echo "👀 Watch in ComfyUI: open this pod's ComfyUI as /?follow=1"
+else
+    echo "⚠️  Could not install ishikawa_follow; ishikawa will not offer Watch in ComfyUI"
+fi
+unset _follow_to
